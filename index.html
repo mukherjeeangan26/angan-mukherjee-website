@@ -6,14 +6,195 @@
     <title>Angan Mukherjee | Process Systems Engineering</title>
     <meta
       name="description"
-      content="Angan Mukherjee is a Postdoctoral Research Associate at UW-Madison working on topological data analysis, optimization, uncertainty quantification, and physics-constrained machine learning."
+      content="Angan Mukherjee is a Postdoctoral Research Associate at UW-Madison working on physics-constrained machine learning, topological data analysis, uncertainty quantification, digital twins, and optimization for chemical engineering systems."
     >
     <meta property="og:title" content="Angan Mukherjee | Process Systems Engineering">
-    <meta property="og:description" content="Research in TDA, optimization, digital twins, and physics-constrained machine learning for chemical engineering systems.">
+    <meta property="og:description" content="Research in physics-constrained machine learning, topological data analysis, uncertainty quantification, digital twins, and optimization for chemical engineering systems.">
     <meta property="og:image" content="assets/angan-mukherjee.jpeg">
     <meta property="og:type" content="website">
     <link rel="icon" href="assets/angan-mukherjee.jpeg">
     <link rel="stylesheet" href="styles.css">
+    <style>
+      /* ---------- Additions layered on top of styles.css ---------- */
+
+      /* Research areas: 3 x 2 grid */
+      .research-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .research-grid article { min-height: 230px; transition: background 160ms ease; }
+      .research-grid article:hover { background: #f6fafd; }
+      .research-grid span { margin-bottom: 28px; font-size: 0.9rem; letter-spacing: 0.08em; }
+
+      /* Grouped publication / presentation lists */
+      .pub-group + .pub-group { margin-top: 48px; }
+      .pub-group.is-hidden { display: none; }
+      .group-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+      }
+      .group-head h3 { margin: 0; color: var(--accent-dark); font-size: 1.35rem; }
+      .group-head .count {
+        min-width: 38px;
+        padding: 3px 12px;
+        color: var(--accent);
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        font-size: 0.85rem;
+        font-weight: 850;
+        text-align: center;
+        font-variant-numeric: tabular-nums;
+      }
+
+      .publication { transition: border-color 160ms ease, box-shadow 160ms ease; }
+      .publication:hover { border-color: #b9cfe0; box-shadow: 0 12px 32px rgba(21, 32, 51, 0.07); }
+      .publication h3 { font-size: 1.08rem; }
+      .publication p { margin-bottom: 10px; }
+      .publication p:last-child { margin-bottom: 0; }
+      .publication a::after { content: " \2197"; }
+      .pub-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+      .pub-meta .tag { margin-bottom: 0; }
+      .pub-year { margin-left: auto; color: var(--muted); font-size: 0.85rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+
+      .tag.preprint { color: #7a4a00; background: #fbecc9; }
+
+      /* "Show more" collapsible */
+      .more-list { margin-top: 14px; }
+      .more-list > summary {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        min-height: 50px;
+        padding: 12px 18px;
+        color: var(--accent);
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px dashed #b9cfe0;
+        border-radius: 8px;
+        font-weight: 800;
+        cursor: pointer;
+        list-style: none;
+        transition: background 160ms ease, border-color 160ms ease;
+      }
+      .more-list > summary::-webkit-details-marker { display: none; }
+      .more-list > summary::after {
+        content: "";
+        width: 8px;
+        height: 8px;
+        border-right: 2px solid currentColor;
+        border-bottom: 2px solid currentColor;
+        transform: translateY(-2px) rotate(45deg);
+        transition: transform 200ms ease;
+      }
+      .more-list[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
+      .more-list > summary:hover,
+      .more-list > summary:focus-visible { background: var(--white); border-color: var(--accent); border-style: solid; outline: none; }
+      .more-list .more-open,
+      .more-list[open] .more-closed { display: none; }
+      .more-list[open] .more-open { display: inline; }
+      .more-list > .publication-list,
+      .more-list > .timeline { margin-top: 14px; animation: reveal 260ms ease; }
+      @keyframes reveal { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+      /* Invited talks: highlighted cards */
+      .invited-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+      .invited-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: clamp(24px, 3vw, 34px);
+        overflow: hidden;
+        color: var(--white);
+        background: linear-gradient(140deg, var(--accent-dark) 0%, var(--accent) 100%);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+        transition: transform 160ms ease;
+      }
+      .invited-card:hover { transform: translateY(-3px); }
+      .invited-card::after {
+        content: "";
+        position: absolute;
+        right: -60px;
+        bottom: -60px;
+        width: 200px;
+        height: 200px;
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 50%;
+        box-shadow: 0 0 0 28px rgba(255, 255, 255, 0.04), 0 0 0 56px rgba(255, 255, 255, 0.03);
+        pointer-events: none;
+      }
+      .invited-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+      .invited-badge {
+        padding: 4px 10px;
+        color: var(--accent-dark);
+        background: var(--white);
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 850;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .invited-top time { color: rgba(255, 255, 255, 0.82); font-weight: 800; font-variant-numeric: tabular-nums; }
+      .invited-card h3 { margin: 0; color: var(--white); font-size: clamp(1.25rem, 2vw, 1.55rem); line-height: 1.25; }
+      .invited-card p { margin: 0; }
+      .invited-venue { color: var(--white); font-weight: 750; }
+      .invited-format { color: rgba(255, 255, 255, 0.75); font-size: 0.92rem; }
+
+      /* Podcast callout */
+      .callout {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        padding: 26px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+      .callout p { margin: 0; color: var(--muted); font-size: 1.05rem; }
+      .callout .button { flex-shrink: 0; }
+
+      /* Software: 3 x 3 cards with descriptions */
+      .software-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .software-grid a { min-height: 200px; justify-content: flex-start; gap: 12px; }
+      .software-grid .sw-desc { flex: 1; margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.5; }
+      .software-grid .sw-link { color: var(--accent); font-size: 0.85rem; font-weight: 800; }
+
+      /* Honors and memberships */
+      .card-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 28px); }
+      .card-grid > div { padding: 26px; background: var(--white); border: 1px solid var(--line); border-radius: 8px; }
+      .clean-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+      .clean-list li {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid var(--line);
+        color: var(--muted);
+      }
+      .clean-list li:last-child { padding-bottom: 0; border-bottom: 0; }
+      .clean-list li strong { color: var(--ink); font-weight: 700; }
+      .clean-list li span { flex-shrink: 0; color: var(--accent); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+      .two-column h3 a { color: var(--accent); }
+
+      @media (max-width: 1080px) {
+        .research-grid, .software-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+      @media (max-width: 820px) {
+        .card-grid, .invited-grid { grid-template-columns: 1fr; }
+        .callout { flex-direction: column; align-items: flex-start; }
+      }
+      @media (max-width: 620px) {
+        .research-grid, .software-grid { grid-template-columns: 1fr; }
+        .research-grid article, .software-grid a { min-height: auto; }
+        .clean-list li { flex-direction: column; gap: 2px; }
+      }
+    </style>
   </head>
   <body>
     <header class="site-header" id="top">
@@ -24,6 +205,7 @@
       <nav class="nav" aria-label="Primary navigation">
         <a href="#research">Research</a>
         <a href="#publications">Publications</a>
+        <a href="#invited-talks">Invited Talks</a>
         <a href="#presentations">Presentations</a>
         <a href="#software">Software</a>
         <a href="#contact">Contact</a>
@@ -67,7 +249,7 @@
         </div>
         <div>
           <strong>Recognition</strong>
-          <span>Gold Medalist, Jadavpur University '19</span>
+          <span>University Medalist, Jadavpur University '19</span>
         </div>
       </section>
 
@@ -80,9 +262,9 @@
           <p>
             I am a Postdoctoral Research Associate in the Department of Chemical and Biological Engineering at
             the University of Wisconsin-Madison, advised by Prof. Victor M. Zavala. My research focuses on
-            developing scalable paradigms for uncertainty-aware data-driven modeling, optimization, and decision
+            developing new scalable paradigms for uncertainty-aware data-driven modeling, optimization, and decision
             making, including digital twins. I also develop topology-based data analytics methods for process
-            monitoring, control, and representation of complex molecular and materials systems, including proteins, 
+            monitoring, control, and visualization of complex molecular and materials systems, including proteins,
             polymers, supercooled liquids, and metallic glasses.
           </p>
           <p>
@@ -90,7 +272,8 @@
             developed sparse AI/ML tools for efficient data-driven modeling of complex process systems; mass,
             energy, and thermodynamics constrained ML models and training algorithms for transient
             chemical processes under uncertainty; open-source software for physics-constrained ML in chemical
-            engineering, and hybrid first-principles artificial intelligence models for clean energy systems.
+            engineering; and hybrid first principles - artificial intelligence models for accurate and affordable
+            modeling of clean energy systems.
           </p>
         </div>
       </section>
@@ -104,21 +287,32 @@
           <article>
             <span>01</span>
             <h3>Physics-Constrained Machine Learning</h3>
-            <p>Mass, energy, and thermodynamics constrained neural networks for steady-state and dynamic chemical systems.</p>
+            <p>Mass, energy, and thermodynamics constrained neural networks and training algorithms for steady-state and dynamic chemical systems learned from noisy transient data.</p>
           </article>
           <article>
             <span>02</span>
             <h3>Topological Data Analysis</h3>
-            <p>Topology-based feature extraction, event and anomaly detection, process monitoring, and representation of complex molecular and materials data.</p>          </article>
+            <p>Topology-based feature extraction, event and anomaly detection for process monitoring, and representation of proteins, polymers, supercooled liquids, metallic glasses, and spectroscopy data.</p>
+          </article>
           <article>
             <span>03</span>
             <h3>Uncertainty Quantification</h3>
-            <p>Bayesian and variational approaches for scalable parameter estimation, model calibration, closed-loop experimental design, and decision making.</p>
+            <p>Variational inference and Bayesian approaches for scalable simultaneous parameter estimation and uncertainty quantification, model calibration, and decision making.</p>
           </article>
           <article>
             <span>04</span>
-            <h3>Hybrid First-Principles AI</h3>
-            <p>Automated discovery and optimization of hybrid first principles – machine learning architectures for monitoring, prediction, and decision making.</p>
+            <h3>Hybrid First Principles - ML</h3>
+            <p>Automatic discovery of optimal hybrid first principles - machine learning architectures for monitoring, prediction, and decision making in energy and process systems.</p>
+          </article>
+          <article>
+            <span>05</span>
+            <h3>Digital Twins</h3>
+            <p>Digital twin simulators for automatic control, including computer vision-based control, and for chemical engineering research, education, and outreach.</p>
+          </article>
+          <article>
+            <span>06</span>
+            <h3>Optimization &amp; Control</h3>
+            <p>Latent-space approaches to high-dimensional optimal control, Bayesian optimization of programmable catalysts, and dual model predictive control for closed-loop learning.</p>
           </article>
         </div>
       </section>
@@ -160,7 +354,7 @@
         <div class="section-heading split">
           <div>
             <p class="eyebrow">Publications</p>
-            <h2> Peer-reviewed journal publications and conference proceedings.</h2>
+            <h2>Journal articles, preprints, and peer-reviewed conference proceedings.</h2>
           </div>
           <div class="publication-tools" role="group" aria-label="Publication filters">
             <button class="filter-button active" type="button" data-filter="all">All</button>
@@ -168,107 +362,142 @@
             <button class="filter-button" type="button" data-filter="conference">Conference</button>
           </div>
         </div>
-        <div class="publication-list">
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Scalable Extraction of Information on Protein-Protein Interactions using Topological Data Analysis</h3>
-            <p><strong>Mukherjee, A.</strong>, Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R., and Zavala, V. 2026. <em>bioRxiv preprint bioRxiv:2026.08.06.743405</em>.</p>
-            <a href="https://doi.org/10.64898/2026.08.06.743405">Preprint</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>VIBES -- A Two-Stage Scalable Bayesian Uncertainty Quantification Framework: Application to a Biomass Valorization Process</h3>
-            <p>Das, P., <strong>Mukherjee, A.</strong>, and Bhattacharyya, D. 2026. <em>arXiv preprint arXiv:2607.06743</em>.</p>
-            <a href="https://arxiv.org/abs/2607.06743">Preprint</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Topological Data Analysis for High-Dimensional Dynamic Process Monitoring</h3>
-            <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2026. <em>Computers &amp; Chemical Engineering</em>, 216: 109883.</p>
-            <a href="https://doi.org/10.1016/j.compchemeng.2026.109883">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Computing Optimal Programs for Programmable Catalysts using Bayesian Optimization</h3>
-            <p>Flory, J., <strong>Mukherjee, A.</strong>, Dauenhauer, P., and Zavala, V. 2026. <em>Computers &amp; Chemical Engineering</em>, 216: 109919.</p>
-            <a href="https://doi.org/10.1016/j.compchemeng.2026.109919">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Physics-Constrained Machine Learning for Chemical Engineering</h3>
-            <p><strong>Mukherjee, A.</strong> and Zavala, V. 2026. <em>Current Opinion in Chemical Engineering</em>, 51: 101228.</p>
-            <a href="https://doi.org/10.1016/j.coche.2026.101228">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Development of a Hybrid First Principles - Machine Learning Adaptive Modeling Framework for Health Monitoring of Power Plant Boiler Superheaters</h3>
-            <p>Saini, V., Purdy, D., <strong>Mukherjee, A.</strong>, Adeyemo, S., Bhattacharyya, D., Parker, J., Lolla, T., and Boohaker, C. 2026. <em>Fuel</em>, 406: 136795.</p>
-            <a href="https://doi.org/10.1016/j.fuel.2025.136795">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>A Digital Twin Simulator of a Pastillation Process with Applications to Automatic Control Based on Computer Vision</h3>
-            <p>González, L., Pulsipher, J., Jiang, S., <strong>Mukherjee, A.</strong>, Soderstrom, T., and Zavala, V. 2025. <em>Computers &amp; Chemical Engineering</em>, 201: 109205.</p>
-            <a href="https://doi.org/10.1016/j.compchemeng.2025.109205">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Development of Mass, Energy, and Thermodynamics Constrained Steady-State and Dynamic Neural Networks for Interconnected Chemical Systems</h3>
-            <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2025. <em>Chemical Engineering Science</em>, 309: 121506.</p>
-            <a href="https://doi.org/10.1016/j.ces.2025.121506">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Mass-Constrained Hybrid Gaussian Radial Basis Neural Networks: Development, Training, and Applications to Modeling Nonlinear Dynamic Noisy Chemical Processes</h3>
-            <p><strong>Mukherjee, A.</strong>, Gupta, D., and Bhattacharyya, D. 2025. <em>Computers &amp; Chemical Engineering</em>, 197: 109080.</p>
-            <a href="https://doi.org/10.1016/j.compchemeng.2025.109080">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Development of Hybrid First Principles - Artificial Intelligence Models for Transient Modeling of Power Plant Superheaters under Load-Following Operation</h3>
-            <p><strong>Mukherjee, A.</strong>, Saini, V., Adeyemo, S., Bhattacharyya, D., Purdy, D., Parker, J., and Boohaker, C. 2025. <em>Applied Thermal Engineering</em>, 262: 124795.</p>
-            <a href="https://doi.org/10.1016/j.applthermaleng.2024.124795">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>All-Nonlinear Static-Dynamic Neural Networks versus Bayesian Machine Learning for Data-Driven Modelling of Chemical Processes</h3>
-            <p><strong>Mukherjee, A.</strong>, Adeyemo, S., and Bhattacharyya, D. 2025. <em>The Canadian Journal of Chemical Engineering</em>, 103(3): 1139-1154.</p>
-            <a href="https://doi.org/10.1002/cjce.25379">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Development of Steady-State and Dynamic Mass and Energy Constrained Neural Networks for Distributed Chemical Systems Using Noisy Transient Data</h3>
-            <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Industrial &amp; Engineering Chemistry Research</em>, 63(32): 14211-14239.</p>
-            <a href="https://doi.org/10.1021/acs.iecr.4c01429">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>On the Development of Steady-State and Dynamic Mass-Constrained Neural Networks Using Noisy Transient Data</h3>
-            <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Computers &amp; Chemical Engineering</em>, 187: 108722.</p>
-            <a href="https://doi.org/10.1016/j.compchemeng.2024.108722">DOI</a>
-          </article>
-          <article class="publication" data-type="journal">
-            <span class="tag">Journal</span>
-            <h3>Hybrid Series/Parallel All-Nonlinear Dynamic-Static Neural Networks: Development, Training, and Application to Chemical Processes</h3>
-            <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2023. <em>Industrial &amp; Engineering Chemistry Research</em>, 62(7): 3221-3237.</p>
-            <a href="https://doi.org/10.1021/acs.iecr.2c03339">DOI</a>
-          </article>
-          <article class="publication" data-type="conference">
-            <span class="tag">Conference</span>
-           <h3>Recent Advances in Real-Time Process Monitoring and Event Detection</h3>
-            <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2026. <em>Systems &amp; Control Transactions</em> (Proceedings of 2027 FOCAPO-CPC Conference), 10-14 January, 2027, Tucson, AZ.</p>
-          </article>
-          <article class="publication" data-type="conference">
-            <span class="tag">Conference</span>
-            <h3>Development of a Scalable Bayesian Uncertainty Quantification Framework for Biomass Valorization</h3>
-            <p>Das, P., <strong>Mukherjee, A.</strong>, and Bhattacharyya, D. 2026. <em>Systems &amp; Control Transactions</em> (Proceedings of 2027 FOCAPO-CPC Conference), 10-14 January, 2027, Tucson, AZ.</p>
-          </article>
-          <article class="publication" data-type="conference">
-            <span class="tag">Conference</span>
-            <h3>Development of Steady-State and Dynamic Mass-Energy Constrained Neural Networks using Noisy Transient Data</h3>
-            <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Systems &amp; Control Transactions</em> (Proceedings of 2024 FOCAPD Conference), 3: 330-337.</p>
-            <a href="https://doi.org/10.69997/sct.127425">DOI</a>
-          </article>
+
+        <div class="pub-group">
+          <div class="group-head">
+            <h3>Journal Publications &amp; Preprints</h3>
+            <span class="count" data-count>17</span>
+          </div>
+          <!-- Newest first. Only the first 10 are shown; the rest fold into "Show more" automatically. -->
+          <div class="publication-list" data-show="10" data-more-label="earlier journal publications">
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3>Simultaneous Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning using Variational Inference</h3>
+              <p><strong>Mukherjee, A.</strong> and Zavala, V. 2026. <em>arXiv preprint arXiv:2612.35431</em>.</p>
+              <a href="https://arxiv.org/abs/2612.35431">Preprint</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3>Digital Twins for Chemical Engineering Research, Education, and Outreach</h3>
+              <p>Zavala, V., <strong>Mukherjee, A.</strong>, and Flory, J. 2026. <em>arXiv preprint arXiv:2612.27644</em>.</p>
+              <a href="https://arxiv.org/abs/2612.27644">Preprint</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3>On the Automatic Discovery of Optimal Hybrid First Principles-Machine Learning Models for Process Systems</h3>
+              <p><strong>Mukherjee, A.</strong>, Giridhar, N., and Bhattacharyya, D. 2026. <em>arXiv preprint arXiv:2611.40298</em>.</p>
+              <a href="https://arxiv.org/abs/2611.40298">Preprint</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3>Scalable Extraction of Information on Protein-Protein Interactions using Topological Data Analysis</h3>
+              <p><strong>Mukherjee, A.</strong>, Park, B., Malmstrom, A., Cisewski-Kehe, J., Van Lehn, R., and Zavala, V. 2026. <em>bioRxiv preprint bioRxiv:2026.08.06.743405</em>.</p>
+              <a href="https://doi.org/10.64898/2026.08.06.743405">Preprint</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag preprint">Preprint</span><span class="pub-year">2026</span></div>
+              <h3>VIBES – A Two-Stage Scalable Bayesian Uncertainty Quantification Framework: Application to a Biomass Valorization Process</h3>
+              <p>Das, P., <strong>Mukherjee, A.</strong>, and Bhattacharyya, D. 2026. <em>arXiv preprint arXiv:2607.06743</em>.</p>
+              <a href="https://arxiv.org/abs/2607.06743">Preprint</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2026</span></div>
+              <h3>Topological Data Analysis for High-Dimensional Dynamic Process Monitoring</h3>
+              <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2026. <em>Computers &amp; Chemical Engineering</em>, 216: 109883.</p>
+              <a href="https://doi.org/10.1016/j.compchemeng.2026.109883">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2026</span></div>
+              <h3>Computing Optimal Programs for Programmable Catalysts using Bayesian Optimization</h3>
+              <p>Flory, J., <strong>Mukherjee, A.</strong>, Dauenhauer, P., and Zavala, V. 2026. <em>Computers &amp; Chemical Engineering</em>, 216: 109919.</p>
+              <a href="https://doi.org/10.1016/j.compchemeng.2026.109919">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2026</span></div>
+              <h3>Physics-Constrained Machine Learning for Chemical Engineering</h3>
+              <p><strong>Mukherjee, A.</strong> and Zavala, V. 2026. <em>Current Opinion in Chemical Engineering</em>, 51: 101228.</p>
+              <a href="https://doi.org/10.1016/j.coche.2026.101228">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2026</span></div>
+              <h3>Development of a Hybrid First Principles - Machine Learning Adaptive Modeling Framework for Health Monitoring of Power Plant Boiler Superheaters</h3>
+              <p>Saini, V., Purdy, D., <strong>Mukherjee, A.</strong>, Adeyemo, S., Bhattacharyya, D., Parker, J., Lolla, T., and Boohaker, C. 2026. <em>Fuel</em>, 406: 136795.</p>
+              <a href="https://doi.org/10.1016/j.fuel.2025.136795">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2025</span></div>
+              <h3>A Digital Twin Simulator of a Pastillation Process with Applications to Automatic Control Based on Computer Vision</h3>
+              <p>González, L., Pulsipher, J., Jiang, S., <strong>Mukherjee, A.</strong>, Soderstrom, T., and Zavala, V. 2025. <em>Computers &amp; Chemical Engineering</em>, 201: 109205.</p>
+              <a href="https://doi.org/10.1016/j.compchemeng.2025.109205">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2025</span></div>
+              <h3>Development of Mass, Energy, and Thermodynamics Constrained Steady-State and Dynamic Neural Networks for Interconnected Chemical Systems</h3>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2025. <em>Chemical Engineering Science</em>, 309: 121506.</p>
+              <a href="https://doi.org/10.1016/j.ces.2025.121506">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2025</span></div>
+              <h3>Mass-Constrained Hybrid Gaussian Radial Basis Neural Networks: Development, Training, and Applications to Modeling Nonlinear Dynamic Noisy Chemical Processes</h3>
+              <p><strong>Mukherjee, A.</strong>, Gupta, D., and Bhattacharyya, D. 2025. <em>Computers &amp; Chemical Engineering</em>, 197: 109080.</p>
+              <a href="https://doi.org/10.1016/j.compchemeng.2025.109080">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2025</span></div>
+              <h3>Development of Hybrid First Principles - Artificial Intelligence Models for Transient Modeling of Power Plant Superheaters under Load-Following Operation</h3>
+              <p><strong>Mukherjee, A.</strong>, Saini, V., Adeyemo, S., Bhattacharyya, D., Purdy, D., Parker, J., and Boohaker, C. 2025. <em>Applied Thermal Engineering</em>, 262: 124795.</p>
+              <a href="https://doi.org/10.1016/j.applthermaleng.2024.124795">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2025</span></div>
+              <h3>All-Nonlinear Static-Dynamic Neural Networks versus Bayesian Machine Learning for Data-Driven Modelling of Chemical Processes</h3>
+              <p><strong>Mukherjee, A.</strong>, Adeyemo, S., and Bhattacharyya, D. 2025. <em>The Canadian Journal of Chemical Engineering</em>, 103(3): 1139-1154.</p>
+              <a href="https://doi.org/10.1002/cjce.25379">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2024</span></div>
+              <h3>Development of Steady-State and Dynamic Mass and Energy Constrained Neural Networks for Distributed Chemical Systems Using Noisy Transient Data</h3>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Industrial &amp; Engineering Chemistry Research</em>, 63(32): 14211-14239.</p>
+              <a href="https://doi.org/10.1021/acs.iecr.4c01429">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2024</span></div>
+              <h3>On the Development of Steady-State and Dynamic Mass-Constrained Neural Networks Using Noisy Transient Data</h3>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Computers &amp; Chemical Engineering</em>, 187: 108722.</p>
+              <a href="https://doi.org/10.1016/j.compchemeng.2024.108722">DOI</a>
+            </article>
+            <article class="publication" data-type="journal">
+              <div class="pub-meta"><span class="tag">Journal</span><span class="pub-year">2023</span></div>
+              <h3>Hybrid Series/Parallel All-Nonlinear Dynamic-Static Neural Networks: Development, Training, and Application to Chemical Processes</h3>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2023. <em>Industrial &amp; Engineering Chemistry Research</em>, 62(7): 3221-3237.</p>
+              <a href="https://doi.org/10.1021/acs.iecr.2c03339">DOI</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="pub-group">
+          <div class="group-head">
+            <h3>Conference Publications (Peer-Reviewed)</h3>
+            <span class="count" data-count>3</span>
+          </div>
+          <div class="publication-list">
+            <article class="publication" data-type="conference">
+              <div class="pub-meta"><span class="tag">Conference</span><span class="pub-year">2026</span></div>
+              <h3>Recent Advances in Real-Time Process Monitoring and Event Detection</h3>
+              <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2026. <em>Systems &amp; Control Transactions</em> (Proceedings of 2027 FOCAPO-CPC Conference), 10-14 January, 2027, Tucson, AZ.</p>
+            </article>
+            <article class="publication" data-type="conference">
+              <div class="pub-meta"><span class="tag">Conference</span><span class="pub-year">2026</span></div>
+              <h3>Development of a Scalable Bayesian Uncertainty Quantification Framework for Biomass Valorization</h3>
+              <p>Das, P., <strong>Mukherjee, A.</strong>, and Bhattacharyya, D. 2026. <em>Systems &amp; Control Transactions</em> (Proceedings of 2027 FOCAPO-CPC Conference), 10-14 January, 2027, Tucson, AZ.</p>
+            </article>
+            <article class="publication" data-type="conference">
+              <div class="pub-meta"><span class="tag">Conference</span><span class="pub-year">2024</span></div>
+              <h3>Development of Steady-State and Dynamic Mass-Energy Constrained Neural Networks using Noisy Transient Data</h3>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024. <em>Systems &amp; Control Transactions</em> (Proceedings of 2024 FOCAPD Conference), 3: 330-337, 14-18 July, 2024, Breckenridge, CO.</p>
+              <a href="https://doi.org/10.69997/sct.127425">DOI</a>
+            </article>
+          </div>
         </div>
         <p class="note">For updates, please visit <a class="blue-link" href="https://scholar.google.com/citations?user=GVHVcpQAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>.</p>
       </section>
@@ -278,10 +507,37 @@
           <p class="eyebrow">Paper-2-Podcast</p>
           <h2>AI-generated podcasts of my publications.</h2>
         </div>
-        <p class="note">
-          For AI-generated podcasts of my publications, feel free to visit my Spotify channel
-          <a class="blue-link" href="https://open.spotify.com/show/4RPLdQV3SWQ4JvoWyj2fAA?si=qcwSeq9qT5WedKlaqPZUFQ">PSE-ing Podcasts</a>.
-        </p>
+        <div class="callout">
+          <p>Listen to short, AI-generated audio overviews of my papers on my Spotify channel, <strong>PSE-ing Podcasts</strong>.</p>
+          <a class="button primary" href="https://open.spotify.com/show/4RPLdQV3SWQ4JvoWyj2fAA?si=qcwSeq9qT5WedKlaqPZUFQ">Listen on Spotify</a>
+        </div>
+      </section>
+
+      <section class="section section-band invited-section" id="invited-talks">
+        <div class="section-heading">
+          <p class="eyebrow">Invited Talks</p>
+          <h2>Invited seminars and lectures.</h2>
+        </div>
+        <div class="invited-grid">
+          <article class="invited-card">
+            <div class="invited-top">
+              <span class="invited-badge">Invited Talk</span>
+              <time>8 Dec 2026</time>
+            </div>
+            <h3>Physics-Constrained Machine Learning for Process Control</h3>
+            <p class="invited-venue">xLAB, University of Pennsylvania</p>
+            <p class="invited-format">Virtual seminar</p>
+          </article>
+          <article class="invited-card">
+            <div class="invited-top">
+              <span class="invited-badge">Invited Talk</span>
+              <time>9 Oct 2026</time>
+            </div>
+            <h3>Seeing Data through the Lens of Topology: Applications to Chemical and Biomolecular Systems</h3>
+            <p class="invited-venue">Purdue PSE Fall Seminar Series, Purdue University</p>
+            <p class="invited-format">Virtual seminar</p>
+          </article>
+        </div>
       </section>
 
       <section class="section" id="presentations">
@@ -297,110 +553,109 @@
           </div>
         </div>
 
-        <div class="presentation-group">
-          <h3>Oral Presentations</h3>
-          <div class="publication-list">
+        <div class="pub-group">
+          <div class="group-head">
+            <h3>Oral Presentations</h3>
+            <span class="count" data-count>17</span>
+          </div>
+          <!-- Newest first. Only the first 5 are shown; change data-show to show more or fewer. -->
+          <div class="publication-list" data-show="5" data-more-label="earlier oral presentations">
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2026</span></div>
               <h3>Anomaly Detection for High-Dimensional Dynamic Systems Using Topology</h3>
               <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2026 AIChE Annual Meeting, 8-12 November, 2026, Minneapolis, MN.</p>
               <a href="https://aiche.confex.com/aiche/2026/meetingapp.cgi/Paper/731861">Abstract</a>
-            </article>            
+            </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2026</span></div>
               <h3>ADOPT-FPML: Automatic Discovery of Optimal Hybrid First Principles - Machine Learning Models</h3>
               <p><strong>Mukherjee, A.</strong>, Giridhar, N., and Bhattacharyya, D. 2026 AIChE Annual Meeting, 8-12 November, 2026, Minneapolis, MN.</p>
               <a href="https://aiche.confex.com/aiche/2026/meetingapp.cgi/Paper/732116">Abstract</a>
-            </article>            
+            </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2026</span></div>
               <h3>Scalable Parameter Estimation and Uncertainty Quantification for Physics-Constrained Machine Learning Using Variational Inference</h3>
               <p><strong>Mukherjee, A.</strong> and Zavala, V. 2026 AIChE Annual Meeting, 8-12 November, 2026, Minneapolis, MN.</p>
               <a href="https://aiche.confex.com/aiche/2026/meetingapp.cgi/Paper/732951">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Invited Oral</span>
-              <h3>Seeing Data through the Lens of Topology: Applications to Chemical and Biomolecular Systems</h3>
-              <p><strong>Mukherjee, A.</strong> Purdue PSE Fall Seminar Series, 9 October, 2026 (virtual).</p>
-            </article>
-            <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Feb 2026</span></div>
               <h3>Uncertainty Quantification in Physics-Constrained Machine Learning</h3>
               <p><strong>Mukherjee, A.</strong> and Zavala, V. Texas-Wisconsin-California Control Consortium, Spring 2026 Meeting, 23-24 February, 2026, Austin, TX.</p>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2025</span></div>
               <h3>Data-Driven Dynamic Modeling and Uncertainty Quantification Using Variational Inference: Applications to Microkinetic Modeling</h3>
               <p><strong>Mukherjee, A.</strong>, Thompson, J., and Zavala, V. 2025 AIChE Annual Meeting, 2-6 November, 2025, Boston, MA.</p>
               <a href="https://aiche.confex.com/aiche/2025/meetingapp.cgi/Paper/712174">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2025</span></div>
               <h3>Event Detection in Multivariate Time-Series Data Using Topology</h3>
               <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. 2025 AIChE Annual Meeting, 2-6 November, 2025, Boston, MA.</p>
               <a href="https://aiche.confex.com/aiche/2025/meetingapp.cgi/Paper/712147">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2025</span></div>
               <h3>Development of a Framework for Automatic Discovery of Optimal Hybrid First Principles - Machine Learning Models</h3>
               <p><strong>Mukherjee, A.</strong>, Giridhar, N., and Bhattacharyya, D. 2025 AIChE Annual Meeting, 2-6 November, 2025, Boston, MA.</p>
               <a href="https://aiche.confex.com/aiche/2025/meetingapp.cgi/Paper/713837">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Sep 2025</span></div>
               <h3>Approaches to Physics-Constrained Machine Learning</h3>
               <p><strong>Mukherjee, A.</strong> and Zavala, V. Texas-Wisconsin-California Control Consortium, Fall 2025 Meeting, 8-9 September, 2025, Madison, WI.</p>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
-              <h3>Development of Steady-State and Dynamic Mass-Energy-Thermodynamics Constrained Neural Network Models for Interconnected Systems Using Noisy Transient Data</h3>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Oct 2024</span></div>
+              <h3>Development of Steady-State and Dynamic Mass-Energy-Thermodynamics Constrained Neural Network (MET-CNN) Models for Interconnected Systems Using Noisy Transient Data</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024 AIChE Annual Meeting, 27-31 October, 2024, San Diego, CA.</p>
               <a href="https://aiche.confex.com/aiche/2024/meetingapp.cgi/Paper/691460">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Oct 2024</span></div>
               <h3>Development of Steady-State and Dynamic Mass-Energy Constrained Neural Network Models Using Noisy Temporal Data for Dynamic Optimization of Distributed Chemical Systems</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024 AIChE Annual Meeting, 27-31 October, 2024, San Diego, CA.</p>
               <a href="https://aiche.confex.com/aiche/2024/meetingapp.cgi/Paper/690891">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
-              <h3>Hybrid Gaussian Radial Basis Neural Networks: Development, Training, and Applications to Modeling Nonlinear Dynamic Noisy Chemical Processes</h3>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Oct 2024</span></div>
+              <h3>Hybrid Gaussian Radial Basis Neural Networks (GRAB-NN): Development, Training, and Applications to Modeling Nonlinear Dynamic Noisy Chemical Processes</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2024 AIChE Annual Meeting, 27-31 October, 2024, San Diego, CA.</p>
               <a href="https://aiche.confex.com/aiche/2024/meetingapp.cgi/Paper/690761">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2023</span></div>
               <h3>Development of Hybrid First Principles - Artificial Intelligence Models: Applications to an Industrial Steam Superheater System</h3>
               <p><strong>Mukherjee, A.</strong>, Saini, V., Adeyemo, S., and Bhattacharyya, D. 2023 AIChE Annual Meeting, 5-10 November, 2023, Orlando, FL.</p>
               <a href="https://aiche.confex.com/aiche/2023/meetingapp.cgi/Paper/668352">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Apr 2023</span></div>
               <h3>Hybrid Series and Parallel All-Nonlinear Dynamic-Static Neural Networks: Development, Training, and Application to Chemical Processes</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 15th AIChE Midwest Regional Conference, 11-12 April, 2023, Chicago, IL.</p>
               <a href="https://www.aiche.org/sites/default/files/docs/conferences/mrc_2023_programbook.pdf">Program</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2022</span></div>
               <h3>Development of Mass and Energy Constrained Neural Networks</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2022 AIChE Annual Meeting, 13-18 November, 2022, Phoenix, AZ.</p>
               <a href="https://plan.core-apps.com/aiche2022/event/c8794e6fccbbe777d43932b9244ccd37">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Jun 2022</span></div>
               <h3>Data-Driven Modeling of Complex Nonlinear Systems Using Hybrid Series and Parallel Nonlinear Static-Nonlinear Dynamic Neural Networks</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. AIChE Advanced Manufacturing and Processing Conference, 1-3 June, 2022, Bethesda, MD.</p>
               <a href="https://aiche.confex.com/aiche/ampc20/meetingapp.cgi/Paper/642160">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2021</span></div>
               <h3>Modeling Complex Nonlinear Systems Using Concatenated Static-Dynamic Neural Networks</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2021 AIChE Annual Meeting, 7-19 November, 2021, Boston, MA.</p>
               <a href="https://aiche.confex.com/aiche/2021/meetingapp.cgi/Paper/627993">Abstract</a>
             </article>
             <article class="publication" data-type="oral">
-              <span class="tag">Oral</span>
+              <div class="pub-meta"><span class="tag">Oral</span><span class="pub-year">Nov 2020</span></div>
               <h3>Development of a Hybrid First Principles - Artificial Intelligence Approach for Dynamic Modeling of Complex Systems</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2020 Virtual AIChE Annual Meeting, 16-20 November, 2020.</p>
               <a href="https://aiche.confex.com/aiche/2020/meetingapp.cgi/Paper/598462">Abstract</a>
@@ -408,85 +663,88 @@
           </div>
         </div>
 
-        <div class="presentation-group">
-          <h3>Poster Presentations</h3>
-          <div class="publication-list">
+        <div class="pub-group">
+          <div class="group-head">
+            <h3>Poster Presentations</h3>
+            <span class="count" data-count>14</span>
+          </div>
+          <!-- Newest first. Only the first 5 are shown; change data-show to show more or fewer. -->
+          <div class="publication-list" data-show="5" data-more-label="earlier poster presentations">
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Nov 2026</span></div>
               <h3>New Scalable Paradigms for Data-Driven Modeling, Optimization, and Decision-Making</h3>
               <p><strong>Mukherjee, A.</strong> 2026 AIChE Annual Meeting, 8-12 November, 2026, Minneapolis, MN.</p>
               <a href="https://aiche.confex.com/aiche/2026/meetingapp.cgi/Paper/741425">Abstract</a>
             </article>
-            
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Sep 2026</span></div>
               <h3>Topological Data Analysis for High-Dimensional Dynamic Multivariate Process Monitoring</h3>
               <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. Texas-Wisconsin-California Control Consortium, Fall 2026 Meeting, 14-15 September, 2026, Madison, WI.</p>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">May 2026</span></div>
               <h3>Scalable Parameter Estimation and Uncertainty Quantification in Physics-Constrained Machine Learning</h3>
               <p><strong>Mukherjee, A.</strong> and Zavala, V. Hougen PSE Symposium, 11-12 May, 2026, Madison, WI.</p>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Feb 2026</span></div>
               <h3>Data-Driven Modeling and Uncertainty Quantification using Variational Inference</h3>
               <p><strong>Mukherjee, A.</strong> and Zavala, V. Texas-Wisconsin-California Control Consortium, Spring 2026 Meeting, 23-24 February, 2026, Austin, TX.</p>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Oct 2025</span></div>
               <h3>Data-Driven Dynamic Modeling and Uncertainty Quantification using Variational Inference</h3>
-              <p><strong>Mukherjee, A.</strong> and Zavala, V. Optimal Control &amp; Decision Making under Uncertainty for Digital Twins, Institute for Mathematical &amp; Statistical Innovation, 27-31 October, 2025, Chicago, IL.</p>
+              <p><strong>Mukherjee, A.</strong> and Zavala, V. Optimal Control &amp; Decision Making under Uncertainty for Digital Twins, Institute for Mathematical &amp; Statistical Innovation (IMSI), 27-31 October, 2025, Chicago, IL.</p>
               <a href="https://www.imsi.institute/optimal-control-and-decision-making-under-uncertainty-for-digital-twins-poster-session/">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Sep 2025</span></div>
               <h3>Topological Data Analysis for Multivariate Process Monitoring</h3>
               <p><strong>Mukherjee, A.</strong>, Soderstrom, T., Kurtz, M., and Zavala, V. Texas-Wisconsin-California Control Consortium, Fall 2025 Meeting, 8-9 September, 2025, Madison, WI.</p>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Jun 2025</span></div>
               <h3>Detection of Relaxation Events in Supercooled Liquids using Topological Data Analysis</h3>
-              <p><strong>Mukherjee, A.</strong>, Kung, P., Voyles, P., and Zavala, V. Midwest Thermodynamics and Statistical Mechanics Conference, 1-3 June, 2025, Madison, WI.</p>
+              <p><strong>Mukherjee, A.</strong>, Kung, P., Voyles, P., and Zavala, V. Midwest Thermodynamics and Statistical Mechanics (MTSM) Conference, 1-3 June, 2025, Madison, WI.</p>
               <a href="https://mtsm.che.wisc.edu/wp-content/uploads/sites/1151/2025/05/MTSM_Program-10.pdf">Program</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Sep 2024</span></div>
               <h3>Physics-Constrained Machine Learning</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. Texas-Wisconsin-California Control Consortium, Fall 2024 Meeting, 23-24 September, 2024, Madison, WI.</p>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Jul 2024</span></div>
               <h3>Development of Steady-State and Dynamic Mass-Energy Constrained Neural Networks using Noisy Transient Data</h3>
-              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. Foundations of Computer-Aided Process Design Conference, 14-18 July, 2024, Breckenridge, CO.</p>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. Foundations of Computer-Aided Process Design (FOCAPD) Conference, 14-18 July, 2024, Breckenridge, CO.</p>
               <a href="https://doi.org/10.69997/sct.127425">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Nov 2023</span></div>
               <h3>Hybrid Series/Parallel All-Nonlinear Dynamic-Static Stochastic Neural Networks: Development, Training and Application to Chemical Processes</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2023 AIChE Annual Meeting, 5-10 November, 2023, Orlando, FL.</p>
               <a href="https://aiche.confex.com/aiche/2023/meetingapp.cgi/Paper/670433">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Nov 2023</span></div>
               <h3>Development of Algorithms for Mass and Energy Constrained Dynamic Neural Network Models</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2023 AIChE Annual Meeting, 5-10 November, 2023, Orlando, FL.</p>
               <a href="https://aiche.confex.com/aiche/2023/meetingapp.cgi/Paper/670452">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Nov 2023</span></div>
               <h3>New Data-Driven Modeling Paradigms in Systems Engineering Using Novel Neural Network Structures</h3>
               <p><strong>Mukherjee, A.</strong> 2023 AIChE Annual Meeting, 5-10 November, 2023, Orlando, FL.</p>
               <a href="https://aiche.confex.com/aiche/2023/meetingapp.cgi/Paper/674527">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Jul 2023</span></div>
               <h3>Development of Algorithms for Mass-Constrained Dynamic Neural Networks</h3>
-              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. Foundations of Process/Product Analytics and Machine Learning Conference, July 30-August 3, 2023, UC Davis, CA.</p>
+              <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. Foundations of Process/Product Analytics and Machine Learning (FOPAM) Conference, July 30-August 3, 2023, UC Davis, CA.</p>
               <a href="https://oxford-abstracts.s3.amazonaws.com/d95bc717-a80c-45c6-bcb8-a6d9101afe61.pdf">Abstract</a>
             </article>
             <article class="publication" data-type="poster">
-              <span class="tag">Poster</span>
+              <div class="pub-meta"><span class="tag">Poster</span><span class="pub-year">Nov 2022</span></div>
               <h3>Data-Driven Modeling of Complex Nonlinear Systems Using Hybrid Series and Parallel Nonlinear Static-Dynamic Stochastic Neural Networks</h3>
               <p><strong>Mukherjee, A.</strong> and Bhattacharyya, D. 2022 AIChE Annual Meeting, 13-18 November, 2022, Phoenix, AZ.</p>
               <a href="https://plan.core-apps.com/aiche2022/event/970ee5aa95fe95e5ab3194f8a585f832">Abstract</a>
@@ -495,125 +753,173 @@
         </div>
       </section>
 
-      <section class="section" id="software">
+      <section class="section section-band" id="software">
         <div class="section-heading">
           <p class="eyebrow">Open-Source Software</p>
           <h2>Open-source tools for scientific machine learning, topology, and process systems engineering.</h2>
         </div>
-        <div class="software-grid"> 
+        <div class="software-grid">
           <a href="https://github.com/mukherjeeangan26/ADOPT-FPML">
-            <span>GitHub</span>
-            <strong>ADOPT-FPML: Automatic Discovery of Optimal Hybrid FPML Models</strong>
+            <span>Hybrid Modeling</span>
+            <strong>ADOPT-FPML: Automatic Discovery of Optimal Hybrid First Principles-ML Models</strong>
+            <p class="sw-desc">Automated search for the best hybrid first principles - machine learning model structure for a process system.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
           </a>
-          <a href="https://github.com/mukherjeeangan26/Steady_Dynamic_MCNN">
-            <span>GitHub</span>
-            <strong>MCNN: Steady-State and Dynamic Mass-Constrained Neural Networks</strong>
-          </a>
-          <a href="https://github.com/mukherjeeangan26/Steady_Dynamic_ECNN">
-            <span>GitHub</span>
-            <strong>MECNN: Steady-State and Dynamic Energy-Constrained Neural Networks</strong>
-          </a>
-          <a href="https://github.com/zavalab/ML/tree/master/TDA4Protein">
-            <span>GitHub</span>
-            <strong>TDA for Protein-Protein Interface Prediction</strong>
-          </a>        
-          <a href="https://github.com/zavalab/ML/tree/master/TDA_Process_Monitoring">
-            <span>GitHub</span>
-            <strong>TDA for Multivariate Process Monitoring</strong>
+          <a href="https://github.com/mukherjeeangan26/Digital_Twin_Examples">
+            <span>Digital Twins</span>
+            <strong>Digital Twin Examples for Chemical Engineering Research &amp; Education</strong>
+            <p class="sw-desc">Worked digital twin examples for chemical engineering research, teaching, and outreach.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
           </a>
           <a href="https://github.com/mukherjeeangan26/Hybrid_StaticDynamic_NN_Models">
-            <span>GitHub</span>
+            <span>Neural Architectures</span>
             <strong>Hybrid All-Nonlinear Static-Dynamic Neural Networks</strong>
-          </a>                 
+            <p class="sw-desc">Series and parallel static-dynamic network structures and training algorithms for nonlinear dynamic processes.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
+          <a href="https://github.com/mukherjeeangan26/Steady_Dynamic_MCNN">
+            <span>Physics-Constrained ML</span>
+            <strong>MCNN: Steady-State and Dynamic Mass-Constrained Neural Networks</strong>
+            <p class="sw-desc">Neural networks that satisfy mass balances exactly, trained on noisy transient data.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
+          <a href="https://github.com/mukherjeeangan26/Steady_Dynamic_ECNN">
+            <span>Physics-Constrained ML</span>
+            <strong>MECNN: Steady-State and Dynamic Energy-Constrained Neural Networks</strong>
+            <p class="sw-desc">Mass- and energy-constrained neural networks for steady-state and dynamic chemical systems.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
           <a href="https://github.com/mukherjeeangan26/Hybrid_RBF_GRABNN">
-            <span>GitHub</span>
+            <span>Physics-Constrained ML</span>
             <strong>GRAB-NN: Mass-Constrained Hybrid Gaussian Radial Basis Neural Networks</strong>
-          </a>        
-    
+            <p class="sw-desc">Hybrid Gaussian radial basis networks with mass constraints for noisy nonlinear dynamic processes.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
+          <a href="https://github.com/zavalab/ML/tree/master/TDA_Process_Monitoring">
+            <span>Topology</span>
+            <strong>TDA for Multivariate Process Monitoring</strong>
+            <p class="sw-desc">Topological features for event and anomaly detection in high-dimensional process time series.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
+          <a href="https://github.com/zavalab/ML/tree/master/TDA4Protein">
+            <span>Topology</span>
+            <strong>TDA for Protein-Protein Interface Prediction</strong>
+            <p class="sw-desc">Topological feature extraction for predicting protein-protein interaction sites.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
+          <a href="https://github.com/zavalab/ML/tree/master/VI_PCML">
+            <span>Uncertainty Quantification</span>
+            <strong>VI-PCML: Variational Inference for Physics-Constrained ML</strong>
+            <p class="sw-desc">Simultaneous parameter estimation and uncertainty quantification for physics-constrained models.</p>
+            <small class="sw-link">View on GitHub &rarr;</small>
+          </a>
         </div>
       </section>
 
-      <section class="section section-band" id="service">
+      <section class="section" id="service">
         <div class="section-heading">
           <p class="eyebrow">Professional Service</p>
           <h2>Service to the process systems and scientific computing communities.</h2>
         </div>
-      
         <div class="timeline">
           <article>
             <time>2026</time>
             <div>
               <h3>AIChE CAST Session Co-Chair</h3>
               <p>
-                Data-Driven and Hybrid Modeling for Decision Making I;
-                Operations under Uncertainty; and Advances in Machine Learning
-                and Intelligent Systems I.
+                Data-Driven and Hybrid Modeling for Decision Making I; Operations under Uncertainty; and
+                Advances in Machine Learning and Intelligent Systems I. 2026 AIChE Annual Meeting, Minneapolis, MN.
               </p>
             </div>
           </article>
-
           <article>
             <time>2025</time>
             <div>
               <h3>AIChE CAST Session Co-Chair</h3>
               <p>
-                Design Under Uncertainty;
-                Process Synthesis &amp; Design for Sustainability II;
-                and AI/ML and Data-Driven Estimation and Optimization for Control.
+                Design Under Uncertainty; Process Synthesis &amp; Design for Sustainability II; and AI/ML and
+                Data-Driven Estimation and Optimization for Control. 2025 AIChE Annual Meeting, Boston, MA.
               </p>
             </div>
           </article>
-          
           <article>
-            <time>2023–2025</time>
+            <time>2025</time>
+            <div>
+              <h3>Session Moderator</h3>
+              <p>Midwest Thermodynamics and Statistical Mechanics (MTSM) Conference, 1-3 June, 2025, Madison, WI.</p>
+            </div>
+          </article>
+          <article>
+            <time>2023 - 2026</time>
             <div>
               <h3>AIChE CAST Poster Session Judge</h3>
-              <p>
-                Graduate student poster sessions in 2024 and 2025;
-                undergraduate student poster session in 2023.
-              </p>
+              <p>Graduate student poster sessions in 2024, 2025, and 2026; undergraduate student poster session in 2023.</p>
             </div>
           </article>
-      
           <article>
-            <time>2024–Present</time>
+            <time>2024 - Present</time>
             <div>
               <h3>Peer Reviewer</h3>
-             <p>
-                Reviewer for Industrial &amp; Engineering Chemistry Research (ACS);
-                Digital Chemical Engineering and Chemical Engineering Research and Design
-                (Elsevier); Optimal Control Applications and Methods (Wiley);
-                and the IEEE Conference on Decision and Control and American Control Conference.
+              <p>
+                ACS (Industrial &amp; Engineering Chemistry Research); IEEE (Transactions on Automation Science and
+                Engineering, Conference on Decision and Control, American Control Conference); Elsevier (Digital
+                Chemical Engineering, Chemical Engineering Research and Design); RSC (Digital Discovery); Springer
+                Nature (Journal of Materials Research); Wiley (AIChE Journal, Optimal Control Applications and Methods,
+                Energy Science &amp; Engineering); and Wisdomgale (European Journal of Computer Sciences and Informatics).
               </p>
             </div>
           </article>
         </div>
       </section>
 
-      <section class="section" id="teaching-outreach">
+      <section class="section section-band" id="teaching-outreach">
         <div class="section-heading">
           <p class="eyebrow">Teaching and Outreach</p>
           <h2>Sharing scientific machine learning and chemical engineering with broader audiences.</h2>
         </div>
-      
         <div class="two-column">
           <div>
             <h3>Physics-Constrained Machine Learning Short Course</h3>
             <p>
-              Co-taught a remote short course with Prof. Victor M. Zavala
-              for PEQ Colloquium 2026 at COPPE, Federal University of
-              Rio de Janeiro, Brazil, on 3 November, 2026.
+              Co-taught a remote short course with Prof. Victor M. Zavala for PEQ Colloquium 2026 at COPPE,
+              Federal University of Rio de Janeiro, Brazil, on 3 November, 2026.
+              <a class="blue-link" href="https://github.com/vzavala/PCML_PEQ_2026">Course materials</a>
             </p>
           </div>
-      
           <div>
             <h3>Science Outreach</h3>
             <p>
-              Volunteered in outreach activities through UW-Madison's
-              Department of Chemical and Biological Engineering and
-              Wisconsin MRSEC, including the Wisconsin Science Festival,
-              Science Expeditions, and Engineering Expo School Day.
+              Volunteered in outreach activities through UW-Madison's Department of Chemical and Biological
+              Engineering and Wisconsin MRSEC, including the Wisconsin Science Festival, Science Expeditions,
+              and Engineering Expo School Day.
             </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="honors">
+        <div class="section-heading">
+          <p class="eyebrow">Honors and Memberships</p>
+          <h2>Recognition and professional societies.</h2>
+        </div>
+        <div class="card-grid">
+          <div>
+            <h3>Awards and Honors</h3>
+            <ul class="clean-list">
+              <li><strong>University Medal, Jadavpur University (1st rank in batch)</strong><span>2019</span></li>
+              <li><strong>Chittaranjan Khastagir Memorial Gold Medal, Jadavpur University</strong><span>2019</span></li>
+              <li><strong>Chemical Engineering Diamond Jubilee Gold Centered Silver Medal, Jadavpur University</strong><span>2019</span></li>
+              <li><strong>Bandana Ghosh Memorial Silver Medal, Jadavpur University</strong><span>2019</span></li>
+              <li><strong>Jatindra Krishna Memorial Bronze Medal, Jadavpur University</strong><span>2019</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Professional Memberships</h3>
+            <ul class="clean-list">
+              <li><strong>American Institute of Chemical Engineers (AIChE)</strong><span>2020 - Present</span></li>
+              <li><strong>American Chemical Society (ACS)</strong><span>2025 - Present</span></li>
+              <li><strong>Phi Kappa Phi Honor Society (Selected Member)</strong><span>2023 - Present</span></li>
+            </ul>
           </div>
         </div>
       </section>
@@ -627,10 +933,9 @@
           <div>
             <h3>Analytical</h3>
             <p>
-              Machine learning, optimization, systems engineering, process control,
-              topological data analysis, uncertainty quantification, Bayesian optimization,
-              applied statistics, scientific machine learning, and digital twins.
-            </p> 
+              Optimization, machine learning, data science, systems engineering, process control,
+              topological data analysis, uncertainty quantification, and applied statistics.
+            </p>
           </div>
           <div>
             <h3>Software</h3>
@@ -639,8 +944,8 @@
           <div>
             <h3>Grant Writing</h3>
             <p>
-              Research proposal development and writing for National Science Foundation
-              (NSF) and U.S. Department of Energy (DOE) funding opportunities.
+              Research proposal development and writing for National Science Foundation (NSF) and
+              U.S. Department of Energy (DOE) funding opportunities.
             </p>
           </div>
         </div>
@@ -649,11 +954,12 @@
       <section class="section contact-section" id="contact">
         <div>
           <p class="eyebrow">Contact</p>
-            <h2>Let's connect about process systems engineering, scientific ML, digital twins, or optimization.</h2>
+          <h2>Let's connect about process systems engineering, scientific ML, digital twins, or optimization.</h2>
         </div>
         <div class="contact-card">
           <a href="mailto:amukherjee43@wisc.edu">amukherjee43@wisc.edu</a>
           <a href="tel:+16812859786">+1 681-285-9786</a>
+          <a href="https://scholar.google.com/citations?user=GVHVcpQAAAAJ&amp;hl=en&amp;oi=ao">Google Scholar</a>
           <a href="https://www.linkedin.com/in/anganm26/">LinkedIn</a>
           <a href="https://github.com/mukherjeeangan26">GitHub</a>
         </div>
@@ -666,5 +972,49 @@
     </footer>
 
     <script src="script.js"></script>
+    <script>
+      // Fold long lists: keep the newest N entries visible (data-show) and put the rest in a "Show more" panel.
+      document.querySelectorAll(".publication-list[data-show]").forEach((list) => {
+        const limit = parseInt(list.dataset.show, 10);
+        const items = Array.from(list.children).filter((el) => el.matches(".publication"));
+        if (!limit || items.length <= limit) return;
+
+        const extra = items.slice(limit);
+        const details = document.createElement("details");
+        details.className = "more-list";
+        const summary = document.createElement("summary");
+        const label = list.dataset.moreLabel || "more";
+        summary.innerHTML =
+          '<span class="more-closed">Show ' + extra.length + " " + label + '</span>' +
+          '<span class="more-open">Show fewer</span>';
+        const panel = document.createElement("div");
+        panel.className = "publication-list";
+        extra.forEach((item) => panel.appendChild(item));
+        details.append(summary, panel);
+        list.after(details);
+      });
+
+      // Keep the group counters in sync with the entries.
+      document.querySelectorAll(".pub-group [data-count]").forEach((badge) => {
+        badge.textContent = badge.closest(".pub-group").querySelectorAll(".publication").length;
+      });
+
+      // Hide a whole group (heading included) when the active filter leaves it empty.
+      // script.js already hides the individual entries.
+      document.querySelectorAll(".publication-tools").forEach((tools) => {
+        const section = tools.closest(".section");
+        tools.querySelectorAll(".filter-button").forEach((button) => {
+          button.setAttribute("aria-pressed", button.classList.contains("active"));
+          button.addEventListener("click", () => {
+            const filter = button.dataset.filter;
+            tools.querySelectorAll(".filter-button").forEach((b) => b.setAttribute("aria-pressed", b === button));
+            section.querySelectorAll(".pub-group").forEach((group) => {
+              const hasMatch = filter === "all" || group.querySelector('.publication[data-type="' + filter + '"]');
+              group.classList.toggle("is-hidden", !hasMatch);
+            });
+          });
+        });
+      });
+    </script>
   </body>
 </html>
